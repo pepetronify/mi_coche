@@ -50,5 +50,12 @@ public class Uso_Coche {
         micoche.setAsisntos_cuero("Nel");
         System.out.println("El coche tiene asistos de cuero?: " + micoche.isAsisntos_cuero());
 
+        System.out.println();
+        try {
+            micoche.setAncho(-10);
+        } catch (IllegalArgumentException e) {
+            System.err.println("Valor rechazado por el coche: " + e.getMessage());
+        }
+        System.out.println("El ancho sigue siendo " + micoche.getAncho() + " cms.");
     }
 }
