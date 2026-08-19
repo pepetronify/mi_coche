@@ -29,11 +29,11 @@ public class  Coche {
     }
 
     public String getLargo() {
-        return "El largo del coche es " + largo;
+        return Textos.describe("El largo del coche es", largo);
     }
 
     public String getColor() {
-        return "El color del coche con metodo propuesto es: " + color;
+        return Textos.describe("El color del coche con metodo propuesto es:", color);
     }
 
     public int getAncho() {
@@ -59,7 +59,7 @@ public class  Coche {
     // los 2 setters de abajo hacen casi lo mismo. Poner un color
     // la 1era. acepta paramentros y la 2da. da un color estatico
     public void setColor(String color_coche) { // esto es un setter propuesto por inteliJ
-        if (color_coche == "") {
+        if (Textos.estaVacio(color_coche)) {
             this.color = "sin color OR azul por default";
         }
         else{
@@ -93,10 +93,7 @@ public class  Coche {
     }
 
     public void setAsisntos_cuero(String is_asisntos_cuero) {
-        this.asisntos_cuero = false;
-        if (is_asisntos_cuero == "Y" || is_asisntos_cuero == "Yes"){
-            this.asisntos_cuero = true;
-        }
+        this.asisntos_cuero = Textos.esAfirmativo(is_asisntos_cuero);
     }
 
     public boolean isClimatizador() {

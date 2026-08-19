@@ -29,26 +29,27 @@ public class Uso_Coche {
         micoche.establece_color();
         System.out.println(micoche.getColor());
 
-        micoche.setColor("verde propuesto");
-        System.out.println(micoche.getColor());
+        pintaYMuestra(micoche, "verde propuesto");
+        pintaYMuestra(micoche, "rojo propuesto");
+        pintaYMuestra(micoche, "");
 
-        micoche.setColor("rojo propuesto");
-        System.out.println(micoche.getColor());
-
-        micoche.setColor("");
-        System.out.println(micoche.getColor());
-
-        System.out.println();
         micoche.setAncho(500);
-        System.out.println(new StringBuilder().append("micoche tiene de ancho ").append(micoche.getAncho()).append(" cms.").toString());
+        muestraEnBloque(Textos.describe("micoche tiene de ancho", micoche.getAncho(), "cms."));
 
-        System.out.println();
         micoche.setLargo(1500);
-        System.out.println("mi coche tiene: " + micoche.getLargo() + " cm de largo");
+        muestraEnBloque(Textos.describe("mi coche tiene:", micoche.getLargo(), "cm de largo"));
 
-        System.out.println();
         micoche.setAsisntos_cuero("Nel");
-        System.out.println("El coche tiene asistos de cuero?: " + micoche.isAsisntos_cuero());
+        muestraEnBloque(Textos.describe("El coche tiene asistos de cuero?:", micoche.isAsisntos_cuero()));
+    }
 
+    private static void pintaYMuestra(Coche coche, String color) {
+        coche.setColor(color);
+        System.out.println(coche.getColor());
+    }
+
+    private static void muestraEnBloque(String mensaje) {
+        System.out.println();
+        System.out.println(mensaje);
     }
 }
